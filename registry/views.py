@@ -72,6 +72,15 @@ def reference_list(request, slug):
         for field in search:
             condition |= Q(**{f'{field}__icontains': query})
         queryset = queryset.filter(condition)
+    status = request.GET.get('status', '')
+    if status in ('active', 'inactive'):
+        queryset = queryset.filter(active=(status == 'active'))
+    okpo = request.GET.get('okpo', '').strip() if model is Company else ''
+    if okpo:
+        queryset = queryset.filter(okpo__icontains=okpo)
+    company_type = request.GET.get('company_type', '').strip() if model is Company else ''
+    if company_type:
+        queryset = queryset.filter(company_type__icontains=company_type)
     foreign = [name for name in columns if model._meta.get_field(name).many_to_one]
     if foreign: queryset = queryset.select_related(*foreign)
     page = Paginator(queryset, 50).get_page(request.GET.get('page'))
@@ -82,7 +91,9 @@ def reference_list(request, slug):
             value = getattr(obj, name)
             values.append('Да' if value is True else 'Нет' if value is False else '—' if value is None or value == '' else str(value))
         rows.append((obj.pk, values))
-    return render(request, 'registry/reference.html', {'heading': title, 'page': page, 'query': query, 'columns': [model._meta.get_field(name).verbose_name for name in columns], 'rows': rows, 'model_name': model._meta.model_name, 'can_add': request.user.is_staff and request.user.has_perm(f'registry.add_{model._meta.model_name}'), 'is_staff': request.user.is_staff})
+    params = request.GET.copy()
+    params.pop('page', None)
+    return render(request, 'registry/reference.html', {'heading': title, 'page': page, 'query': query, 'status': status, 'okpo': okpo, 'company_type': company_type, 'query_params': params.urlencode(), 'columns': [model._meta.get_field(name).verbose_name for name in columns], 'rows': rows, 'model_name': model._meta.model_name, 'can_add': request.user.is_staff and request.user.has_perm(f'registry.add_{model._meta.model_name}'), 'is_staff': request.user.is_staff})
 
 @permission_required('registry.view_document', raise_exception=True)
 def download_document(request, pk):

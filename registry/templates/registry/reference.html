@@ -1,1 +1,24 @@
-{% extends 'registry/table_base.html' %}{% block heading %}{{ heading }}{% endblock %}{% block description %}Справочник{% endblock %}{% block action %}{% if can_add %}<a class="button primary" href="/admin/registry/{{ model_name }}/add/">＋ Добавить</a>{% endif %}{% endblock %}{% block columns %}<tr>{% for col in columns %}<th>{{ col|upper }}</th>{% endfor %}</tr>{% endblock %}{% block rows %}{% for pk, values in rows %}<tr>{% for value in values %}<td>{% if forloop.first and is_staff %}<a class="table-link" href="/admin/registry/{{ model_name }}/{{ pk }}/change/">{{ value }}</a>{% else %}{{ value }}{% endif %}</td>{% endfor %}</tr>{% endfor %}{% endblock %}
+{% extends 'registry/base.html' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block breadcrumb %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="ideal-reference">
+  <div class="reference-toolbar">
+    <span>Количество записей: {{ page.paginator.count }}</span>
+    <div class="reference-actions">
+      <a href="?" title="Очистить фильтры" aria-label="Очистить фильтры">⌫</a>
+      {% if can_add %}<a href="/admin/registry/{{ model_name }}/add/" title="Добавить" aria-label="Добавить">＋</a>{% endif %}
+      <button type="button" title="Скрыть или показать фильтры" aria-label="Скрыть или показать фильтры" aria-expanded="true" onclick="const f=document.getElementById('reference-filters');f.hidden=!f.hidden;this.setAttribute('aria-expanded',String(!f.hidden));">☰</button>
+      <a href="" title="Обновить" aria-label="Обновить">⟳</a>
+    </div>
+  </div>
+  <form method="get" class="reference-filters" id="reference-filters">
+    <label>Название<input name="q" value="{{ query }}" type="text"></label>
+    {% if model_name == 'company' %}<label>ОКПО<input name="okpo" value="{{ okpo }}" type="text"></label><label>Тип<input name="company_type" value="{{ company_type }}" type="text"></label>{% endif %}
+    <label>Статус<select name="status"><option value="" {% if not status %}selected{% endif %}>Все</option><option value="active" {% if status == 'active' %}selected{% endif %}>Действующие</option><option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Недействующие</option></select></label>
+    <button class="reference-search" type="submit">Применить</button>
+  </form>
+  <div class="reference-paginator"><span>{% if page.paginator.count %}{{ page.start_index }}–{{ page.end_index }}{% else %}0–0{% endif %} из {{ page.paginator.count }}</span><div>{% if page.has_previous %}<a href="?{{ query_params }}&page=1">«</a><a href="?{{ query_params }}&page={{ page.previous_page_number }}">‹</a>{% else %}<span>«</span><span>‹</span>{% endif %}<b>{{ page.number }}</b>{% if page.has_next %}<a href="?{{ query_params }}&page={{ page.next_page_number }}">›</a><a href="?{{ query_params }}&page={{ page.paginator.num_pages }}">»</a>{% else %}<span>›</span><span>»</span>{% endif %}</div></div>
+  <div class="reference-table-wrap"><table class="reference-table"><thead><tr><th class="reference-action-column"></th>{% for col in columns %}<th>{{ col }}</th>{% endfor %}</tr></thead><tbody>{% for pk, values in rows %}<tr><td class="reference-action-column">{% if is_staff %}<a href="/admin/registry/{{ model_name }}/{{ pk }}/change/" aria-label="Открыть запись">✎</a>{% endif %}</td>{% for value in values %}<td>{{ value }}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="{{ columns|length|add:1 }}" class="reference-empty">Записи отсутствуют</td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endblock %}
