@@ -10,6 +10,13 @@
 /* Выдвижная панель меню */
 .ideal-sidebar{position:fixed;inset:0 auto 0 0;width:250px;height:100dvh;z-index:101;transform:translateX(-105%);transition:transform .18s ease;visibility:hidden}
 .ideal-sidebar.is-open{transform:translateX(0);visibility:visible}
-.menu-backdrop:not([hidden]){position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:100}
+
 .menu-toggle{background:none;border:0;color:#315eea;font-size:23px;line-height:1;cursor:pointer;margin-right:15px;vertical-align:middle;padding:4px}
 .main{margin-left:0!important;width:100%!important}
+
+/* Плавное открытие и закрытие меню. */
+.ideal-sidebar{transition:transform .35s cubic-bezier(.22,1,.36,1),visibility 0s linear .35s;will-change:transform}
+.ideal-sidebar.is-open{transition:transform .35s cubic-bezier(.22,1,.36,1),visibility 0s}
+.menu-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:100;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.menu-backdrop.is-open{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
+@media (prefers-reduced-motion:reduce){.ideal-sidebar,.ideal-sidebar.is-open,.menu-backdrop,.menu-backdrop.is-open{transition:none}}

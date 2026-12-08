@@ -5,7 +5,7 @@
   if (!menu || !backdrop || !toggle) return;
   function setOpen(open) {
     menu.classList.toggle('is-open', open);
-    backdrop.hidden = !open;
+    backdrop.classList.toggle('is-open', open);
     menu.setAttribute('aria-hidden', String(!open));
     toggle.setAttribute('aria-expanded', String(open));
   }
