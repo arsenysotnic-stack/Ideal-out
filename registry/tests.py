@@ -3,7 +3,9 @@ from django.contrib.auth.models import Permission, User
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from .admin import DocumentForm
-from .models import Company, Deal, Document, Product, Shipment
+from .models import Company, Deal, DealChainLeg, Document, Product, Shipment
+from django.core.exceptions import ValidationError
+from django.db import IntegrityError, transaction
 
 @override_settings(MEDIA_ROOT=tempfile.mkdtemp())
 class RegistryTests(TestCase):
@@ -34,3 +36,14 @@ class RegistryTests(TestCase):
         self.doc.shipments.add(other)
         self.doc.shipments.remove(self.shipment)
         self.assertEqual(list(self.doc.shipments.all()), [other])
+
+    def test_chain_order_and_validation(self):
+        deal = self.shipment.deal
+        intermediary = Company.objects.create(name='Посредник')
+        DealChainLeg.objects.create(deal=deal, position=2, seller=intermediary, buyer=deal.buyer)
+        DealChainLeg.objects.create(deal=deal, position=1, seller=deal.seller, buyer=intermediary)
+        self.assertEqual(list(deal.chain_legs.values_list('position', flat=True)), [1, 2])
+        invalid = DealChainLeg(deal=deal, position=3, seller=intermediary, buyer=intermediary)
+        with self.assertRaises(ValidationError): invalid.full_clean()
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            DealChainLeg.objects.create(deal=deal, position=1, seller=deal.seller, buyer=deal.buyer)

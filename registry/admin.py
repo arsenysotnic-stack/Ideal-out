@@ -3,7 +3,7 @@ from django import forms
 from django.contrib import admin, messages
 from django.core.exceptions import ValidationError
 from django.utils.html import format_html
-from .models import Company, Product, Location, Deal, Shipment, Document
+from .models import Company, Product, Location, Deal, DealChainLeg, Shipment, Document
 
 admin.site.site_header = 'Торговый реестр'
 admin.site.site_title = 'Торговый реестр'
@@ -24,6 +24,12 @@ class LocationAdmin(admin.ModelAdmin):
     list_display = ('name', 'code', 'country')
     search_fields = ('name', 'code', 'country')
 
+class DealChainLegInline(admin.TabularInline):
+    model = DealChainLeg
+    extra = 0
+    autocomplete_fields = ('seller', 'buyer')
+    ordering = ('position',)
+
 @admin.register(Deal)
 class DealAdmin(admin.ModelAdmin):
     list_display = ('reference', 'external_id', 'seller', 'buyer', 'product', 'quantity', 'status')
@@ -31,6 +37,7 @@ class DealAdmin(admin.ModelAdmin):
     list_filter = ('status', 'product')
     autocomplete_fields = ('seller', 'buyer', 'product')
     list_select_related = ('seller', 'buyer', 'product')
+    inlines = [DealChainLegInline]
 
 @admin.register(Shipment)
 class ShipmentAdmin(admin.ModelAdmin):

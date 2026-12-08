@@ -75,6 +75,31 @@ class Shipment(models.Model):
         ordering = ['-id']
 
 
+class DealChainLeg(models.Model):
+    deal = models.ForeignKey(Deal, models.CASCADE, related_name='chain_legs', verbose_name='Сделка')
+    position = models.PositiveIntegerField('Порядок')
+    seller = models.ForeignKey(Company, models.PROTECT, related_name='chain_sales', verbose_name='Продавец')
+    buyer = models.ForeignKey(Company, models.PROTECT, related_name='chain_purchases', verbose_name='Покупатель')
+    reference = models.CharField('Внутреннее дополнение', max_length=200, blank=True)
+    incoterms = models.CharField('Инкотермс', max_length=100, blank=True)
+    basis = models.CharField('Базис', max_length=255, blank=True)
+    comment = models.TextField('Комментарий', blank=True)
+
+    def clean(self):
+        super().clean()
+        if self.seller_id and self.seller_id == self.buyer_id:
+            raise ValidationError({'buyer': 'Продавец и покупатель должны быть разными компаниями.'})
+
+    def __str__(self):
+        return f'{self.position}. {self.seller} → {self.buyer}'
+
+    class Meta:
+        verbose_name = 'звено цепочки'
+        verbose_name_plural = 'звенья цепочки'
+        ordering = ['position', 'id']
+        constraints = [models.UniqueConstraint(fields=['deal', 'position'], name='unique_deal_chain_position')]
+
+
 def document_path(instance, filename):
     return f'documents/{instance.sha256[:2]}/{instance.sha256}'
 
