@@ -76,3 +76,18 @@ class RegistryTests(TestCase):
         self.assertNotContains(response, 'Скрытый посредник')
         response = self.client.get('/admin/registry/shipment/', {'q': 'Скрытый посредник'})
         self.assertNotContains(response, '12345678')
+
+    def test_workspace_pages_and_search(self):
+        user = User.objects.create_superuser(username='workspace', password='password')
+        self.client.force_login(user)
+        for path in ('/', '/shipments/', '/deals/', '/companies/'):
+            self.assertEqual(self.client.get(path).status_code, 200)
+        self.assertContains(self.client.get('/shipments/', {'q': '12345678'}), '12345678')
+        self.assertContains(self.client.get('/shipments/', {'q': 'no-such-wagon'}), 'Ничего не найдено')
+
+    def test_workspace_respects_permissions(self):
+        user = User.objects.create_user(username='restricted', password='password')
+        self.client.force_login(user)
+        self.assertEqual(self.client.get('/').status_code, 200)
+        self.assertEqual(self.client.get('/shipments/').status_code, 403)
+        self.assertEqual(self.client.get('/deals/').status_code, 403)
