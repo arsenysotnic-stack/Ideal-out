@@ -15,8 +15,8 @@
 .main{margin-left:0!important;width:100%!important}
 
 /* Плавное открытие и закрытие меню. */
-.ideal-sidebar{transition:transform .35s cubic-bezier(.22,1,.36,1),visibility 0s linear .35s;will-change:transform}
-.ideal-sidebar.is-open{transition:transform .35s cubic-bezier(.22,1,.36,1),visibility 0s}
-.menu-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:100;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
-.menu-backdrop.is-open{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
+.ideal-sidebar{transition:transform .8s cubic-bezier(.22,1,.36,1),visibility 0s linear .8s;will-change:transform}
+.ideal-sidebar.is-open{transition:transform .8s cubic-bezier(.22,1,.36,1),visibility 0s}
+.menu-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:100;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
+.menu-backdrop.is-open{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s}
 @media (prefers-reduced-motion:reduce){.ideal-sidebar,.ideal-sidebar.is-open,.menu-backdrop,.menu-backdrop.is-open{transition:none}}
