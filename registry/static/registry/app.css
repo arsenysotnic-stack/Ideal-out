@@ -20,3 +20,11 @@
 .menu-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:100;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
 .menu-backdrop.is-open{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s}
 @media (prefers-reduced-motion:reduce){.ideal-sidebar,.ideal-sidebar.is-open,.menu-backdrop,.menu-backdrop.is-open{transition:none}}
+
+/* Плавное раскрытие разделов. */
+.menu-section-title{display:block;width:100%;border:0;background:#fff;text-align:left;cursor:pointer;padding:15px 16px;min-height:48px;color:#1f1f1f;font:700 14px Arial,sans-serif}
+.menu-section-title:hover,.menu-section.is-expanded>.menu-section-title{background:#f0f0f0}
+.submenu-wrapper{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease}
+.menu-section.is-expanded>.submenu-wrapper{grid-template-rows:1fr}
+.submenu-wrapper>.ideal-submenu{overflow:hidden;min-height:0}
+@media (prefers-reduced-motion:reduce){.submenu-wrapper{transition:none}}
