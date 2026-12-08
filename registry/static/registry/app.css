@@ -2,8 +2,8 @@
 
 /* Панель разделов по привычному меню Идеала. */
 .ideal-sidebar{width:250px;padding:0;background:#fff;border-right:1px solid #999;overflow-y:auto;font-family:Arial,sans-serif;box-shadow:1px 0 3px #0002}
-.ideal-logo{height:140px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border-bottom:1px solid #aaa;box-shadow:0 2px 3px #0002}
+
 .ideal-nav{display:block}.ideal-nav details{display:block}.ideal-nav summary{list-style:none;cursor:pointer;padding:15px 16px;font-weight:700;color:#1f1f1f;font-size:14px;min-height:48px}.ideal-nav summary::-webkit-details-marker{display:none}.ideal-nav details[open]>summary{background:#f0f0f0}.ideal-nav summary:hover{background:#f0f0f0}.ideal-submenu{display:flex;flex-direction:column}.ideal-submenu button{display:block;width:100%;border:0;background:#fff;text-align:left;padding:15px 20px 15px 31px;min-height:48px;font:14px Arial,sans-serif;color:#333;cursor:default}.ideal-submenu button:hover{background:#f5f5f5}
-@media(max-width:600px){.ideal-sidebar{position:relative;width:100%;height:auto;max-height:none;padding:0}.ideal-logo{height:105px}.ideal-nav{display:block}.ideal-nav summary{white-space:normal}.ideal-submenu button{white-space:normal}}
+@media(max-width:600px){.ideal-sidebar{position:relative;width:100%;height:auto;max-height:none;padding:0}.ideal-nav{display:block}.ideal-nav summary{white-space:normal}.ideal-submenu button{white-space:normal}}
 @media(min-width:901px){.main{margin-left:250px;width:calc(100% - 250px)}}
 @media(min-width:601px) and (max-width:900px){.ideal-sidebar{width:250px}.main{margin-left:250px;width:calc(100% - 250px)}}
