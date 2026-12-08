@@ -6,7 +6,7 @@
   <div class="reference-toolbar">
     <span>Количество записей: {{ page.paginator.count }}</span>
     <div class="reference-actions">
-      <a href="?" title="Очистить фильтры" aria-label="Очистить фильтры"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16 13 5h8l-10 11H3Zm0 1h18v2H3z"/></svg></a>
+      <a href="?" title="Очистить фильтры" aria-label="Очистить фильтры"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.4 15.4 11.6 6a2 2 0 0 1 1.4-.6h8.1a.9.9 0 0 1 .7 1.5l-9.2 9.4H4a2 2 0 0 1-1.6-.9Zm2.9-.5h5.9l3.3-3.4H8.6Zm-2.1 2.8h14.2v1.2H3.2z"/></svg></a>
       <div class="column-control"><button type="button" class="columns-toggle" title="Столбцы" aria-label="Столбцы" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zm2 2v14h6V5zm8 0v14h6V5z"/></svg></button><div class="columns-popup" hidden><strong>Столбцы</strong>{% for col in columns %}<label><input type="checkbox" data-column="{{ forloop.counter }}" checked> {{ col }}</label>{% endfor %}</div></div>
       <button type="button" title="Скрыть или показать фильтры" aria-label="Скрыть или показать фильтры" aria-expanded="true" onclick="const f=document.getElementById('reference-filters');f.hidden=!f.hidden;this.setAttribute('aria-expanded',String(!f.hidden));"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20l-8 9v6l-4 2v-8z"/></svg></button>
       <a href="" class="refresh-reference" title="Обновить" aria-label="Обновить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.8 7A8 8 0 0 0 5 8H2.8A10 10 0 0 1 20 5V2h2v7h-7V7h3.8ZM5.2 17A8 8 0 0 0 19 16h2.2A10 10 0 0 1 4 19v3H2v-7h7v2z"/></svg></a>
