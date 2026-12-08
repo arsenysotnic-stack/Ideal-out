@@ -2,6 +2,7 @@ import hashlib
 from django import forms
 from django.contrib import admin, messages
 from django.core.exceptions import ValidationError
+from django.db.models import Prefetch
 from django.utils.html import format_html
 from .models import Company, Product, Location, Deal, DealChainLeg, Shipment, Document
 
@@ -43,9 +44,38 @@ class DealAdmin(admin.ModelAdmin):
 class ShipmentAdmin(admin.ModelAdmin):
     list_display = ('id', 'deal', 'wagon_number', 'waybill_number', 'waybill_date', 'quantity', 'incoming_invoice', 'outgoing_invoice')
     search_fields = ('wagon_number', 'waybill_number', 'deal__reference', 'deal__external_id', 'incoming_invoice', 'outgoing_invoice')
-    list_filter = ('waybill_date', 'arrival_date')
+    list_filter = ('waybill_date', 'arrival_date', 'deal__product', 'deal__status')
     autocomplete_fields = ('deal', 'origin', 'destination')
     list_select_related = ('deal',)
+    list_per_page = 50
+
+    def get_list_display(self, request):
+        fields = super().get_list_display(request)
+        if request.user.has_perm('registry.view_deal') or request.user.has_perm('registry.change_deal'):
+            return (*fields, 'chain_display')
+        return fields
+
+    def get_search_fields(self, request):
+        fields = super().get_search_fields(request)
+        if request.user.has_perm('registry.view_deal') or request.user.has_perm('registry.change_deal'):
+            return (*fields, 'deal__seller__name', 'deal__buyer__name',
+                    'deal__chain_legs__seller__name', 'deal__chain_legs__buyer__name',
+                    'deal__chain_legs__reference')
+        return fields
+
+    def get_queryset(self, request):
+        queryset = super().get_queryset(request)
+        if request.user.has_perm('registry.view_deal') or request.user.has_perm('registry.change_deal'):
+            queryset = queryset.prefetch_related(Prefetch(
+                'deal__chain_legs', queryset=DealChainLeg.objects.select_related('seller', 'buyer')))
+        return queryset
+
+    @admin.display(description='Цепочка')
+    def chain_display(self, shipment):
+        legs = list(shipment.deal.chain_legs.all())
+        if not legs:
+            return 'Не указана'
+        return ' | '.join(f'{leg.seller} → {leg.buyer}' for leg in legs)
 
 class DocumentForm(forms.ModelForm):
     class Meta:

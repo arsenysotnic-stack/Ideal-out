@@ -47,3 +47,32 @@ class RegistryTests(TestCase):
         with self.assertRaises(ValidationError): invalid.full_clean()
         with self.assertRaises(IntegrityError), transaction.atomic():
             DealChainLeg.objects.create(deal=deal, position=1, seller=deal.seller, buyer=deal.buyer)
+
+    def test_shipment_registry_searches_chain_without_duplicate_rows(self):
+        deal = self.shipment.deal
+        intermediary = Company.objects.create(name='Тестовый посредник')
+        DealChainLeg.objects.create(deal=deal, position=1, seller=deal.seller, buyer=intermediary, reference='ДОП-777')
+        DealChainLeg.objects.create(deal=deal, position=2, seller=intermediary, buyer=deal.buyer)
+        user = User.objects.create_superuser(username='admin', password='password')
+        self.client.force_login(user)
+        response = self.client.get('/admin/registry/shipment/', {'q': 'Тестовый посредник'})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '12345678')
+        self.assertEqual(response.context['cl'].result_count, 1)
+        self.assertContains(response, 'Тестовый посредник')
+        response = self.client.get('/admin/registry/shipment/', {'q': 'ДОП-777'})
+        self.assertContains(response, '12345678')
+        self.assertEqual(response.context['cl'].result_count, 1)
+
+    def test_chain_hidden_without_deal_view_permission(self):
+        deal = self.shipment.deal
+        intermediary = Company.objects.create(name='Скрытый посредник')
+        DealChainLeg.objects.create(deal=deal, position=1, seller=deal.seller, buyer=intermediary)
+        user = User.objects.create_user(username='limited', password='password', is_staff=True)
+        user.user_permissions.add(Permission.objects.get(codename='view_shipment'))
+        self.client.force_login(user)
+        response = self.client.get('/admin/registry/shipment/')
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, 'Скрытый посредник')
+        response = self.client.get('/admin/registry/shipment/', {'q': 'Скрытый посредник'})
+        self.assertNotContains(response, '12345678')
