@@ -91,3 +91,16 @@ class RegistryTests(TestCase):
         self.assertEqual(self.client.get('/').status_code, 200)
         self.assertEqual(self.client.get('/shipments/').status_code, 403)
         self.assertEqual(self.client.get('/deals/').status_code, 403)
+
+    def test_reference_pages_and_permissions(self):
+        admin = User.objects.create_superuser(username='adminrefs', password='password')
+        self.client.force_login(admin)
+        slugs = ['companies', 'locations', 'routes', 'terminals', 'tanks', 'products', 'vessels', 'operations', 'countries', 'employees', 'incoterms']
+        for slug in slugs:
+            with self.subTest(slug=slug):
+                self.assertEqual(self.client.get(f'/references/{slug}/').status_code, 200)
+        self.assertContains(self.client.get('/references/companies/', {'q': 'Продавец'}), 'Продавец')
+        self.assertEqual(self.client.get('/references/unknown/').status_code, 404)
+        user = User.objects.create_user(username='norefs', password='password')
+        self.client.force_login(user)
+        self.assertEqual(self.client.get('/references/countries/').status_code, 403)

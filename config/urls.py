@@ -25,6 +25,7 @@ urlpatterns = [
     path('shipments/', views.shipments, name='shipments'),
     path('deals/', views.deals, name='deals'),
     path('companies/', views.companies, name='companies'),
+    path('references/<slug:slug>/', views.reference_list, name='reference_list'),
     path('logout/', auth_views.LogoutView.as_view(next_page='/admin/login/'), name='logout'),
     path('documents/<int:pk>/download/', views.download_document),
     path('admin/', admin.site.urls),

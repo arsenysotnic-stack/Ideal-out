@@ -4,7 +4,7 @@ from django.contrib import admin, messages
 from django.core.exceptions import ValidationError
 from django.db.models import Prefetch
 from django.utils.html import format_html
-from .models import Company, Product, Location, Deal, DealChainLeg, Shipment, Document
+from .models import Company, Product, Location, Deal, DealChainLeg, Shipment, Document, Country, Route, Terminal, Tank, Vessel, Operation, Employee, Incoterm
 
 admin.site.site_header = 'Торговый реестр'
 admin.site.site_title = 'Торговый реестр'
@@ -24,6 +24,10 @@ class ProductAdmin(admin.ModelAdmin):
 class LocationAdmin(admin.ModelAdmin):
     list_display = ('name', 'code', 'country')
     search_fields = ('name', 'code', 'country')
+
+@admin.register(Country, Route, Terminal, Tank, Vessel, Operation, Employee, Incoterm)
+class ReferenceAdmin(admin.ModelAdmin):
+    list_per_page = 50
 
 class DealChainLegInline(admin.TabularInline):
     model = DealChainLeg
