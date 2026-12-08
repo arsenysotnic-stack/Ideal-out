@@ -59,3 +59,12 @@ body:has(.ideal-reference){background:#f5f5f5}.content:has(.ideal-reference){pad
 .reference-actions svg{display:block;width:19px;height:19px;fill:currentColor}
 .reference-actions .refresh-reference{color:#00a456}
 .column-control{position:relative}.columns-popup{position:absolute;z-index:5;right:0;top:34px;width:220px;max-height:300px;overflow:auto;background:#fff;border:1px solid #ddd;box-shadow:0 3px 8px #0003;padding:10px;font:13px Arial,sans-serif}.columns-popup[hidden]{display:none}.columns-popup strong,.columns-popup label{display:block;padding:5px}.columns-popup label{cursor:pointer}.reference-table .reference-action-column a{color:#333;font-size:17px}
+/* Подшапка: размеры из стилей Идеала. */
+.reference-toolbar{min-height:78px;height:auto;padding:14px 14px 14px 24px;align-items:center}
+.reference-toolbar>span{align-self:center;margin:0;font:14px Arial,sans-serif;color:rgba(50,50,50,.7)}
+.reference-actions{min-height:50px;align-items:flex-end;padding:0;gap:0}
+.reference-actions a,.reference-actions button{width:auto;height:36px;padding:0 12px;line-height:36px}
+.reference-actions svg{width:18.2px;height:18.2px}
+.reference-actions .refresh-reference{color:#00a144}
+@media(min-width:992px){.reference-toolbar>span{font-size:14.5px}.reference-actions svg{width:18.85px;height:18.85px}}
+@media(min-width:1200px){.reference-toolbar>span{font-size:15px}.reference-actions svg{width:19.5px;height:19.5px}}
