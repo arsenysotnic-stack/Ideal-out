@@ -68,3 +68,6 @@ body:has(.ideal-reference){background:#f5f5f5}.content:has(.ideal-reference){pad
 .reference-actions .refresh-reference{color:#00a144}
 @media(min-width:992px){.reference-toolbar>span{font-size:14.5px}.reference-actions svg{width:18.85px;height:18.85px}}
 @media(min-width:1200px){.reference-toolbar>span{font-size:15px}.reference-actions svg{width:19.5px;height:19.5px}}
+/* Стрелки переключения страниц. */
+.reference-paginator div a,.reference-paginator div span{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 6px;font-size:23px;line-height:1;color:#374151}
+.reference-paginator div span{color:#9aa3ad}.reference-paginator div b{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 7px;font-size:14px}
